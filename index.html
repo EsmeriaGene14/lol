@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h1>IMS</h1>
+                <p>Inventory Management</p>
+            </div>
+            
+            <div class="api-status">
+                <span>API Status:</span>
+                <span id="api-status">Checking...</span>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-header">MAIN SECTIONS</div>
+                <button class="nav-btn active" data-section="products">
+                    <span class="nav-icon">📦</span>
+                    <span class="nav-text">Products</span>
+                </button>
+                <button class="nav-btn" data-section="suppliers">
+                    <span class="nav-icon">🏢</span>
+                    <span class="nav-text">Suppliers</span>
+                </button>
+                <button class="nav-btn" data-section="orders">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">Orders</span>
+                </button>
+            </div>
+            
+            <div class="stats-sidebar">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalProductsSidebar">0</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="totalSuppliersSidebar">0</div>
+                    <div class="stat-label">Suppliers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="totalOrdersSidebar">0</div>
+                    <div class="stat-label">Orders</div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Products Section -->
+            <section class="section active" id="products">
+                <div class="section-header">
+                    <h2>Products Management</h2>
+                    <div class="search-container">
+                        <input type="text" id="search-products" placeholder="Search products..." class="search-input">
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn" data-action="create" data-type="product">
+                        <span class="btn-icon">➕</span>
+                        Create Product
+                    </button>
+                    <button class="action-btn" data-action="update" data-type="product">
+                        <span class="btn-icon">✏️</span>
+                        Update Product
+                    </button>
+                    <button class="action-btn" data-action="delete" data-type="product">
+                        <span class="btn-icon">🗑️</span>
+                        Delete Product
+                    </button>
+                </div>
+                
+                <!-- Forms -->
+                <div class="form-panel hidden" id="create-product-form">
+                    <div class="form-header">
+                        <h3>Create New Product</h3>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <form id="product-form">
+                        <div class="form-group">
+                            <label for="product-sku">SKU *</label>
+                            <input type="text" id="product-sku" placeholder="Enter SKU" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-name">Product Name *</label>
+                            <input type="text" id="product-name" placeholder="Enter product name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="product-price">Price *</label>
+                                <input type="number" id="product-price" placeholder="0.00" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-stock">Stock *</label>
+                                <input type="number" id="product-stock" placeholder="0" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">Create Product</button>
+                    </form>
+                </div>
+                
+                <div class="form-panel hidden" id="update-product-form">
+                    <div class="form-header">
+                        <h3>Update Product</h3>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <form>
+                        <div class="form-group">
+                            <label for="update-product-select">Select Product *</label>
+                            <select id="update-product-select" required>
+                                <option value="">Choose a product</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="update-product-sku">SKU *</label>
+                            <input type="text" id="update-product-sku" placeholder="Enter SKU" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="update-product-name">Product Name *</label>
+                            <input type="text" id="update-product-name" placeholder="Enter product name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="update-product-price">Price *</label>
+                                <input type="number" id="update-product-price" placeholder="0.00" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="update-product-stock">Stock *</label>
+                                <input type="number" id="update-product-stock" placeholder="0" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">Update Product</button>
+                    </form>
+                </div>
+                
+                <div class="form-panel hidden" id="delete-product-form">
+                    <div class="form-header">
+                        <h3>Delete Product</h3>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <form>
+                        <div class="form-group">
+                            <label for="delete-product-select">Select Product *</label>
+                            <select id="delete-product-select" required>
+                                <option value="">Choose a product</option>
+                            </select>
+                        </div>
+                        <div class="warning-box">
+                            <span class="warning-icon">⚠️</span>
+                            <p>This action cannot be undone. All associated data will be permanently deleted.</p>
+                        </div>
+                        <button type="submit" class="submit-btn delete">Delete Product</button>
+                    </form>
+                </div>
+                
+                <!-- Products List -->
+                <div class="data-section" id="products-list">
+                    <div class="loading">Loading products...</div>
+                </div>
+            </section>
+
+            <!-- Suppliers Section -->
+            <section class="section" id="suppliers">
+                <div class="section-header">
+                    <h2>Suppliers Management</h2>
+                    <div class="search-container">
+                        <input type="text" id="search-suppliers" placeholder="Search suppliers..." class="search-input">
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn" data-action="create" data-type="supplier">
+                        <span class="btn-icon">➕</span>
+                        Create Supplier
+                    </button>
+                    <button class="action-btn" data-action="update" data-type="supplier">
+                        <span class="btn-icon">✏️</span>
+                        Update Supplier
+                    </button>
+                    <button class="action-btn" data-action="delete" data-type="supplier">
+                        <span class="btn-icon">🗑️</span>
+                        Delete Supplier
+                    </button>
+                </div>
+                
+                <!-- Forms -->
+                <div class="form-panel hidden" id="create-supplier-form">
+                    <div class="form-header">
+                        <h3>Create New Supplier</h3>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <form id="supplier-form">
+                        <div class="form-group">
+                            <label for="supplier-name">Supplier Name *</label>
+                            <input type="text" id="supplier-name" placeholder="Enter supplier name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="supplier-email">Email *</label>
+                                <input type="email" id="supplier-email" placeholder="email@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="supplier-phone">Phone *</label>
+                                <input type="tel" id="supplier-phone" placeholder="+1 (123) 456-7890" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">Create Supplier</button>
+                    </form>
+                </div>
+                
+                <div class="form-panel hidden" id="update-supplier-form">
+                    <div class="form-header">
+                        <h3>Update Supplier</h3>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <form>
+                        <div class="form-group">
+                            <label for="update-supplier-select">Select Supplier *</label>
+                            <select id="update-supplier-select" required>
+                                <option value="">Choose a supplier</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="update-supplier-name">Supplier Name *</label>
+                            <input type="text" id="update-supplier-name" placeholder="Enter supplier name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="update-supplier-email">Email *</label>
+                                <input type="email" id="update-supplier-email" placeholder="email@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="update-supplier-phone">Phone *</label>
+                                <input type="tel" id="update-supplier-phone" placeholder="+1 (123) 456-7890" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">Update Supplier</button>
+                    </form>
+                </div>
+                
+                <div class="form-panel hidden" id="delete-supplier-form">
+                    <div class="form-header">
+                        <h3>Delete Supplier</h3>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <form>
+                        <div class="form-group">
+                            <label for="delete-supplier-select">Select Supplier *</label>
+                            <select id="delete-supplier-select" required>
+                                <option value="">Choose a supplier</option>
+                            </select>
+                        </div>
+                        <div class="warning-box">
+                            <span class="warning-icon">⚠️</span>
+                            <p>This action cannot be undone. All associated orders will be affected.</p>
+                        </div>
+                        <button type="submit" class="submit-btn delete">Delete Supplier</button>
+                    </form>
+                </div>
+                
+                <!-- Suppliers List -->
+                <div class="data-section" id="suppliers-list">
+                    <div class="loading">Loading suppliers...</div>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section class="section" id="orders">
+                <div class="section-header">
+                    <h2>Orders Management</h2>
+                    <div class="search-container">
+                        <input type="text" id="search-orders" placeholder="Search orders..." class="search-input">
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn" data-action="create" data-type="order">
+                        <span class="btn-icon">➕</span>
+                        Create Order
+                    </button>
+                    <button class="action-btn" data-action="update" data-type="order">
+                        <span class="btn-icon">✏️</span>
+                        Update Order
+                    </button>
+                    <button class="action-btn" data-action="delete" data-type="order">
+                        <span class="btn-icon">🗑️</span>
+                        Delete Order
+                    </button>
+                </div>
+                
+                <!-- Forms -->
+                <div class="form-panel hidden" id="create-order-form">
+                    <div class="form-header">
+                        <h3>Create New Order</h3>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <form id="order-form">
+                        <div class="form-group">
+                            <label for="order-supplier">Supplier *</label>
+                            <select id="order-supplier" required>
+                                <option value="">Choose a supplier</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="order-product">Product *</label>
+                                <select id="order-product" required>
+                                    <option value="">Choose a product</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="order-quantity">Quantity *</label>
+                                <input type="number" id="order-quantity" placeholder="1" min="1" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="order-status">Status</label>
+                            <select id="order-status">
+                                <option value="pending">Pending</option>
+                                <option value="processing">Processing</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">Create Order</button>
+                    </form>
+                </div>
+                
+                <div class="form-panel hidden" id="update-order-form">
+                    <div class="form-header">
+                        <h3>Update Order Status</h3>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <form>
+                        <div class="form-group">
+                            <label for="update-order-select">Select Order *</label>
+                            <select id="update-order-select" required>
+                                <option value="">Choose an order</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="update-order-status">Status *</label>
+                            <select id="update-order-status" required>
+                                <option value="pending">Pending</option>
+                                <option value="processing">Processing</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">Update Order</button>
+                    </form>
+                </div>
+                
+                <div class="form-panel hidden" id="delete-order-form">
+                    <div class="form-header">
+                        <h3>Delete Order</h3>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <form>
+                        <div class="form-group">
+                            <label for="delete-order-select">Select Order *</label>
+                            <select id="delete-order-select" required>
+                                <option value="">Choose an order</option>
+                            </select>
+                        </div>
+                        <div class="warning-box">
+                            <span class="warning-icon">⚠️</span>
+                            <p>This action cannot be undone. Order data will be permanently deleted.</p>
+                        </div>
+                        <button type="submit" class="submit-btn delete">Delete Order</button>
+                    </form>
+                </div>
+                
+                <!-- Orders List -->
+                <div class="data-section" id="orders-list">
+                    <div class="loading">Loading orders...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
